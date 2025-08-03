@@ -1,0 +1,48 @@
+// script.js
+
+const frases = [
+  "No necesitas llenar vacíos con objetos ✨",
+  "Respira, piensa, decide. ❤️",
+  "Tus emociones importan más que las cosas 😊",
+  "A veces lo que necesitas no está en una tienda 🏠",
+  "Piensa en tu yo del futuro 🌟"
+];
+
+const fraseElemento = document.getElementById('frase-motivadora');
+fraseElemento.textContent = frases[Math.floor(Math.random() * frases.length)];
+
+const formulario = document.getElementById('formulario');
+const historial = document.getElementById('historial');
+
+let registros = JSON.parse(localStorage.getItem('registros')) || [];
+
+function mostrarHistorial() {
+  historial.innerHTML = '';
+  registros.forEach((registro, index) => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <strong>⭐ ${registro.producto}</strong><br>
+      Motivo: ${registro.motivo}<br>
+      Tipo: ${registro.tipo} | Emoción: ${registro.emocion} <br>
+      Fecha: ${registro.fecha}
+    `;
+    historial.appendChild(li);
+  });
+}
+
+formulario.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const producto = document.getElementById('producto').value;
+  const tipo = document.getElementById('tipo').value;
+  const emocion = document.getElementById('emocion').value;
+  const motivo = document.getElementById('motivo').value;
+  const fecha = new Date().toLocaleDateString();
+
+  const nuevoRegistro = { producto, tipo, emocion, motivo, fecha };
+  registros.push(nuevoRegistro);
+  localStorage.setItem('registros', JSON.stringify(registros));
+  formulario.reset();
+  mostrarHistorial();
+});
+
+mostrarHistorial();
